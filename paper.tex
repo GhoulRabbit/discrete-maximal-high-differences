@@ -1,0 +1,853 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\MaxU}{M_{\rm u}}
+\newcommand{\MaxC}{M_{\rm c}}
+\newcommand{\MaxL}{M_{-}}
+\newcommand{\Cu}{C^{\rm u}}
+\newcommand{\Cc}{C^{\rm c}}
+\newcommand{\Cl}{C^{-}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sech}{sech}
+\hypersetup{pdftitle={Sharp high-order differences of discrete maximal functions on indicators},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp high-order differences of discrete\\ maximal functions on indicators\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We close the exponential gap in the high-order difference inequality of
+Liao, Madrid, Palsson and Weigt by determining the sharp constant for
+every $k\ge 32768$ and $1\le p\le\infty$.
+For the uncentered Hardy--Littlewood maximal function on $\Z$ it is exactly
+the ratio on their eight-periodic word $11100100$.
+For the centered operator the complementary word is optimal.
+Both constants have exponential base $\sec(\pi/8)$, while the one-sided
+operator has base $\sqrt2$ and optimal word $1100$.
+We prove rigidity of extremizers, a stability estimate, and monotonicity
+in the order for the two symmetric operators in the stated range.
+The proof uses an integer polynomial to detect departures from short
+periodic patterns. On each remaining interval, the influence of all
+averages reaching outside the interval is described by a threshold of
+uniformly bounded variation.
+
+\section{Sharp constants on the integer line}
+
+Write $Sf(n)=f(n+1)$ and $\Delta=S-I$. For a finite integer interval $J$
+let $A_J f=|J|^{-1}\sum_{j\in J}|f(j)|$. We consider
+\[
+ \MaxU f(n)=\sup_{J\ni n} A_Jf,\qquad
+ \MaxC f(n)=\sup_{r\ge0}A_{[n-r,n+r]}f,\qquad
+ \MaxL f(n)=\sup_{r\ge0}A_{[n-r,n]}f,
+\]
+where the radii are integers. The right-sided case follows by reflection.
+For $M$ equal to one of these operators, set
+\begin{equation}\label{def}
+ C_{k,p}(M)=\sup_f
+ \frac{\norm{\Delta^k Mf}_{\ell^p(\Z)}}{\norm{\Delta^k f}_{\ell^p(\Z)}},
+ \qquad f\in\{0,1\}^{\Z},\quad 0<\norm{\Delta^k f}_{\ell^p(\Z)}<\infty.
+\end{equation}
+We abbreviate the three constants by $\Cu_{k,p},\Cc_{k,p},\Cl_{k,p}$.
+For a $q$-periodic sequence, $\norm{\cdot}_{p,q}$ denotes the norm on
+one period with normalized counting measure.
+
+Temur and Özcan \cite{TO} established higher-order regularity bounds for
+indicators. Liao, Madrid, Palsson and Weigt \cite[Definition~1.12,
+Theorems~2.3, 2.5 and 2.8]{LMPW} found the sharp uncentered constants at
+orders one and two, then constructed an example giving exponential growth.
+Their equation~(2.3) leaves the interval
+\[
+ \sec(\pi/8)\le \liminf_{k\to\infty}(\Cu_{k,p})^{1/k}
+ \le \limsup_{k\to\infty}(\Cu_{k,p})^{1/k}\le 2 .
+\]
+We obtain the exact norm throughout a common range of orders for all $p$.
+
+\begin{theorem}\label{main}
+Let $k\ge 32768$ and $1\le p\le\infty$.
+Read the words below periodically from index zero. In each row,
+\begin{equation}\label{formula}
+ C_{k,p}(M)=\frac{\norm{\Delta^k v}_{p,q}}{\norm{\Delta^k w}_{p,q}},
+ \qquad v=Mw .
+\end{equation}
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{c|c|c|c}
+ M&q&w&v\\ \hline
+ \MaxU &8&11100100 &(1,1,1,\frac34,\frac23,1,\frac23,\frac34)\\
+ \MaxC &8&00011011 &(\frac59,\frac8{13},\frac59,1,1,\frac45,1,1)\\
+ \MaxL &4&1100 &(1,1,\frac23,\frac12)
+\end{array}
+\]
+For $p=\infty$ the only extremizers for each displayed operator are the translates of its word $w$.
+For finite $p$ the supremum is unattained. Truncations to successively
+longer strings of complete periods form an extremizing sequence.
+Uniformly in $p$,
+\[
+ \lim_{k\to\infty}(\Cu_{k,p})^{1/k}
+ =\lim_{k\to\infty}(\Cc_{k,p})^{1/k}=\sec(\pi/8),\qquad
+ \lim_{k\to\infty}(\Cl_{k,p})^{1/k}=\sqrt2 .
+\]
+\end{theorem}
+
+The cutoff $32768$ is a sufficient bound. Its optimal value remains open.
+The binary hypothesis is essential to our proof. The sharp first-order
+constant for general input in the continuous uncentered problem was
+determined in \cite{LMP}.
+
+The numerical observation in \cite[Section~2, proof strategies (iv)]{LMPW}
+concerns monotonicity of $\Cu_{k,p}$ from $k=2$ onward. We prove it in
+the entire range of Theorem~\ref{main}, with a distinction at $p=\infty$.
+
+\begin{theorem}\label{mono}
+For $M=\MaxU,\MaxC$ and $k\ge32768$, we have
+\[
+ C_{k+1,p}(M)\ge C_{k,p}(M).
+\]
+Equality holds exactly when $p=\infty$ and $k$ is odd.
+For $\MaxL$ and odd $k\ge32768$ the same inequality holds, with equality
+exactly at $p=1$. For even $k\ge32768$ there is a unique $p_k\in(1,\infty)$
+such that $\Cl_{k+1,p}-\Cl_{k,p}$ is positive below $p_k$, zero at $p_k$,
+and negative above $p_k$. Moreover
+\[
+ 2^{-k/2}p_k\longrightarrow t_*,\qquad
+ \sech t_*+\sech(5t_*)=1,\quad t_*>0 .
+\]
+\end{theorem}
+
+\subsection{The role of integrality and long averages}
+
+On $11100100$ the alternating Fourier coefficient vanishes, while
+applying $\MaxU$ makes it nonzero. Taking differences multiplies this
+coefficient by $-2$ at each step. The largest multiplier present in
+the input has modulus $2\cos(\pi/8)$. This is the mechanism behind the
+example in \cite[Section~4.6]{LMPW}. The upper bound has to exclude both
+longer periods with more favorable frequency ratios and input with no
+period at all.
+
+A finite-valued sequence with a gap in its spectrum is periodic by
+Helson's theorem, as presented by Borichev, Sodin and Weiss
+\cite[Theorem~4 and Lemma~3]{BSW}. A long truncation of the word above
+already has full spectral support. We need to localize the loss of
+periodicity at its ends, and to do so in the same $\ell^p$ norm as in
+\eqref{def}. We use a polynomial in $S+S^{-1}$ with integer coefficients.
+Its low-frequency part has norm less than $1/2$, so every nonzero value
+of the polynomial on an indicator forces a substantial high-frequency
+contribution. On long intervals of zeros of the polynomial, an exact
+recurrence restricts the possible words to periods dividing six or eight.
+
+There is a second obstacle. A long run of $11100100$ can lie beside a
+much longer run of ones. Averages reaching into the ones can raise the
+maximal function far into the first run. Discarding a fixed strip at
+the boundary would miss this effect. We show that inside each run the
+output is the pointwise maximum of its periodic output and a scalar
+sequence of bounded total variation. Freezing that sequence one period
+at a time gives an error proportional to the number of runs, independent
+of their lengths. The high-frequency estimate absorbs this error with a strict surplus.
+
+
+\section{A quantitative recurrence for binary sequences}\label{rec}
+
+For $M=\MaxU,\MaxC$ put $\sigma=2\cos(\pi/8)$ and $r=\sqrt{3.459}$.
+For $M=\MaxL$ put $\sigma=\sqrt2$ and $r=\sqrt{2.149}$.
+We will use
+\begin{equation}\label{margin}
+ (r/\sigma)^k>2^{265}k^2 \qquad(k\ge 32768).
+\end{equation}
+Indeed $r/\sigma>1.0064$, and
+$32768\log(1.0064)>295\log2$ by $\log(1+x)\ge x-x^2/2$
+and $\log 2<0.7$. The ratio to $k^2$ increases thereafter.
+
+For the two symmetric operators define the monic integer polynomial
+\begin{align}
+ P(y)={}&(y-2)^{19}(y+1)^{17}y^{32}(y-1)^{13}
+          (y^2-2)^{28}\notag\\[-2pt]
+       &{}\cdot(y^2-y-1)^{14}(y^3-y^2-2y+1)^{12}.\label{poly}
+\end{align}
+For the one-sided operator take $P(y)=[y(y-1)(y-2)]^6$.
+Define $D=P(S+S^{-1})$ and
+\[
+ B=\{n\in\Z:Df(n)\ne0\}.
+\]
+The factors in \eqref{poly} correspond to the roots of unity of orders
+$1,3,4,6,8,10,14$. Their multiplicities make the product small on an
+arc containing all frequencies of the candidate words. The estimates
+for this explicit choice are proved in Section~\ref{certificate}.
+
+\begin{proposition}[Localization of the recurrence]\label{loc}
+Let $f$ be binary, $k\ge32768$, and $E\subset\Z$ satisfy
+$|\Delta^k f(n)|\le 8\sigma^k$ for $n\notin E$.
+For $1\le p\le\infty$,
+\begin{equation}\label{local}
+ \norm{\one_B}_{\ell^p}
+ \le 2^{232} k r^{-k}\norm{\one_E\Delta^k f}_{\ell^p}.
+\end{equation}
+On every interval of at least $70000$ consecutive indices outside $B$,
+$f$ agrees with a periodic binary sequence. For the symmetric operators
+it has period six or eight, with equally many ones on even and odd
+sites of that period. For the one-sided operator it is constant or a
+translate of $1100$.
+\end{proposition}
+
+\begin{proof}
+Write $z=e^{i\theta}$ and $y=z+z^{-1}$. For a function $a$ with
+absolutely summable Fourier coefficients, let
+$a(S)=\sum_j\widehat a(j)S^j$ and
+$\norm a_A=\sum_j|\widehat a(j)|$. The operator norm on each $\ell^p$
+is at most $\norm a_A$. Lemma~\ref{mult} gives a decomposition
+\[
+ P(y)=L(z)+H_k(z)(z-1)^k,\qquad
+ \norm L_A<\tfrac12,\qquad
+ \norm{H_k}_A\le 2^{230}k r^{-k}.
+\]
+The contribution of $L(S)f$ has magnitude less than $1/2$ everywhere.
+That of $H_k(S)(\one_{\Z\setminus E}\Delta^k f)$ has magnitude at most
+$2^{233}k(\sigma/r)^k<1/4$ by \eqref{margin}. At each point of $B$ the
+integer $Df(n)$ has magnitude at least one. Hence
+\[
+ \tfrac14\one_B\le |H_k(S)(\one_E\Delta^k f)|,
+\]
+which proves \eqref{local}. The exclusion of $\Z\setminus E$ on the
+right is essential for the sharp inequality.
+
+We now classify the intervals of exact recurrence. With $d=\deg P$,
+the polynomial $z^dP(z+z^{-1})$ has degree $2d$, constant term one
+and leading coefficient one. On an interval where $Df=0$, the values
+of $f$ extend to a two-sided solution of the recurrence, by starting
+from $2d$ consecutive values and solving successively in both directions.
+More precisely, the recurrence on $[a,b]$ determines the values on
+$[a-d,b+d]$ from the first $2d$ of them, and the same extension works
+on rays by uniqueness.
+
+For \eqref{poly} the roots of the resulting polynomial have the orders
+listed above, and multiplicity at most $38$. This follows by multiplying
+each degree-$j$ factor evaluated at $z+z^{-1}$ by $z^j$, giving the
+corresponding cyclotomic polynomial, with $(z-1)^2$ for $y-2$.
+The one-sided polynomial gives the sublist $1,4,6$.
+Consequently the polynomial divides $(z^{840}-1)^{38}$.
+On each residue class modulo $840$ the extended solution is a polynomial
+$F$ of degree at most $37$ in the quotient variable, by vanishing of its
+$38$th difference. In $70000$ consecutive sites each class occurs at least
+$83$ times. Since $F(F-1)$ vanishes there, it vanishes identically.
+Thus the extension is binary and $840$-periodic. Its Fourier expansion
+only uses roots of the indicated orders.
+
+On each parity class $n=2j+\epsilon$ the extension is a constant plus
+a sum of real functions of $j$ of periods $4,3,5,7$, respectively.
+These variables range independently by the Chinese remainder theorem.
+If two summands are nonconstant, varying them while fixing the other
+two produces at least three distinct values. Thus each parity class
+depends on at most one variable. The absence of the frequency $-1$
+makes their means equal. If this common mean is strictly between zero
+and one, its reduced denominator divides each of the two chosen
+periods. Coprimality forces the same choice on both sides.
+
+The choices $5$ and $7$ are impossible. For either choice $m$, the
+extension is $2m$-periodic and has no frequency of order $m$ or two.
+The sum of the values at $n$ and $n+m$ is therefore twice the mean,
+an integer. A nonconstant sequence would have mean $1/2$, impossible
+on either parity class of odd length $m$. This leaves periods dividing
+eight or six. In the one-sided case the possible parity periods are
+two and three. The same argument excludes three because order three
+is absent, leaving the asserted period-four word up to translation.
+\end{proof}
+
+\section{The influence of averages crossing a periodic interval}\label{averages}
+
+For a bounded sequence $a$ on an integer interval $I$ let $\Var_I a$
+be the sum of the absolute first differences with both endpoints in $I$.
+For $t\in[0,1]$ write $h\vee t$ for the sequence $\max(h(n),t)$.
+
+\begin{lemma}[Threshold on a periodic interval]\label{threshold}
+Suppose that $f$ agrees on $I$ with a binary periodic word $g$ of
+period $q\le8$. There is a function $a:I\to[0,1]$ with
+$\Var_I a\le 5000$ such that, whenever $[n-16,n+16]\subset I$,
+\begin{equation}\label{threshold-eq}
+ Mf(n)=\max\{Mg(n),a(n)\}.
+\end{equation}
+The statement holds for all three operators.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda$ be the mean of $g$.
+In the uncentered case any interval containing $n$ of length at least
+$2q$ can be shortened by deleting $q$ entries from one end, preserving
+$n$. For a centered interval of radius at least $q$, decrease the
+radius by $q$. For a left-sided interval of length greater than $q$
+delete $q$ entries at the left. These reductions preserve or increase
+any average at least $\lambda$, because all removed entries have mean
+$\lambda$. For the centered operator, an interval of radius $q-1$ at a
+zero of $g$ has average $\lambda+\lambda/(2q-1)$. At a one, radius zero
+suffices. Thus the symmetric maxima of a nonconstant word are at least
+$\lambda+1/128$ everywhere. The one-sided maximum is at least $\lambda$
+by a full period. All periodic maxima are attained inside
+$[n-16,n+16]$. It remains to account for averages leaving $I$.
+
+\emph{Uncentered intervals.}
+Those leaving on the left give a nonincreasing supremum as $n$
+moves to the right, since the admissible family shrinks. Those leaving
+on the right give a nondecreasing one. The maximum of these two functions
+has variation at most two, and gives $a$. We take empty suprema as zero.
+
+\emph{Centered intervals.}
+First consider intervals leaving only on the left. Denote their supremum
+at $n$ by $b(n)$, raised to at least $c=\min Mg$. This convention leaves
+\eqref{threshold-eq} unchanged. We claim
+\begin{equation}\label{spaced}
+ b(n+h)\le b(n)\quad\text{if } h\ge512,\quad n,n+h\in I .
+\end{equation}
+Keep the left endpoint $t$ of a candidate at $n+h$ fixed and shorten
+the right endpoint from $2(n+h)-t$ to $2n-t$. The removed $2h$ entries
+belong to $I$ and have mean at most $\lambda+q/(2h)\le c$
+for a nonconstant word. For a constant word their mean equals $c$.
+Every candidate exceeding $c$ therefore improves upon shortening.
+
+If $b^*(n)=\sup_{m\in I,\,m\ge n}b(m)$, then
+$b^*(n+512)\le b(n)\le b^*(n)$, extending the envelope by zero beyond
+a finite right endpoint. Telescoping gives
+$\sum_I(b^*-b)\le512$, so $\Var_I b\le1025$.
+The same estimate holds on the right.
+If $I$ is finite, a centered interval leaving at both ends contains all
+of $I$. Moving its center one step and increasing its radius by one
+retains the old interval and adds two sites. The two neighboring
+suprema over this family differ by at most $2/|I|$, in either
+direction. This contributes variation at most two. Taking the maximum
+of the three suprema gives the claim.
+
+\emph{Left-sided intervals.}
+Here the periodic maximum can equal $\lambda$ on some residues.
+Suppose $I$ starts at $l$, since otherwise the periodic answer is exact.
+Put $F(n)=\sum_{j=l}^n(g(j)-\lambda)$ for $n\ge l$ and extend $F$
+periodically, with $F(l-1)=0$. Let $m=\min F$.
+We have $\MaxL g(n)=\lambda$ precisely when $F(n)=m$, by taking
+differences of the partial sums. Otherwise $\MaxL g(n)\ge\lambda+1/64$,
+since the maximizing interval has length at most $q$.
+
+For $t<l$ put $E_t=\sum_{j=t}^{l-1}(f(j)-\lambda)$. Define
+\[
+ A(n)=\lambda+\sup_{t<l}\frac{(E_t+m)_+}{n-t+1}.
+\]
+This function is nonincreasing and lies in $[0,1]$. The crossing
+averages at $n$ are $\lambda+(E_t+F(n))/(n-t+1)$.
+Write $b(n)$ for their supremum, raised to at least $\lambda$.
+Then $b(n)\ge A(n)$, with equality if $F(n)=m$.
+Take $a(n)=A(n)$ when $b(n)\le\MaxL g(n)$ and $a(n)=b(n)$ otherwise.
+
+For $n-512\in I$ we have $A(n)\le a(n)\le A(n-512)$.
+Indeed, if $F(n)>m$ and a crossing average exceeds $\MaxL g(n)$,
+write $u=E_t+F(n)$ and $d=n-t+1$. Then $u/d>1/64$ and
+$0\le F(n)-m\le q\le 512u/d$. Hence
+$(E_t+m)/(d-512)\ge u/d$.
+Extend $A$ by one to the left. The estimate now holds everywhere and
+$\sum_I(a-A)\le512$. This gives $\Var_I a\le1025$ and proves the lemma.
+\end{proof}
+
+
+\section{Periodic comparisons and the sharp inequality}\label{proof}
+
+For a $q$-periodic sequence $g$, let
+$\widehat g(j)=q^{-1}\sum_{n=0}^{q-1}g(n)e^{-2\pi i jn/q}$.
+The multiplier of $\Delta$ at index $j$ is $e^{2\pi i j/q}-1$.
+When $q$ is even let $\beta(g)=|\widehat g(q/2)|$.
+In a fixed row of Theorem~\ref{main}, call $w$ the optimal word and put
+\[
+ R=\frac{\norm{\Delta^k v}_{p,q}}{\norm{\Delta^k w}_{p,q}}.
+\]
+For the three rows, $\beta(v)$ equals $1/48,89/2340,1/24$, respectively.
+The input has $\beta(w)=0$, and every frequency present in it has
+multiplier of modulus at most $\sigma$. Therefore
+\begin{equation}\label{Rlower}
+ R\ge 2^{-10}(2/\sigma)^k .
+\end{equation}
+Indeed the numerator is at least $2^k\beta(v)$ and the denominator at
+most $8\sigma^k$.
+
+\begin{lemma}\label{clip}
+Let $g$ be one of the periodic words allowed in Proposition~\ref{loc}
+and let $m$ be its indicated period (six, eight or four).
+For $k\ge32768$ and $0\le t\le1$,
+\[
+ \norm{\Delta^k(Mg\vee t)}_{p,m}
+ \le R\norm{\Delta^k g}_{p,m}.
+\]
+If $g$ is not a translate of the optimal word $w$, the bound holds
+with $9R/10$ in place of $R$.
+\end{lemma}
+
+\begin{proof}
+Constants give zero on both sides. We first treat the symmetric operators.
+A reflection $n\mapsto h-n$ with $h$ odd interchanges the two parity
+classes. If it preserves $g$, it also preserves $Mg\vee t$, whose
+alternating coefficient therefore vanishes. Every balanced word of period
+six has such a symmetry. Indeed the two ones, or the two zeros, are on
+opposite parities and can be interchanged.
+
+For period eight the same argument applies with two or six ones. With
+four ones, compare the cyclic separations of the two even ones and the
+two odd ones. If both are two or both are four, a reflection exchanges
+the two pairs. If the separations differ, translate the closer pair to
+$\{0,2\}$. The other pair is either $\{1,5\}$ or $\{3,7\}$.
+Up to translation these are
+\[
+ u=11100100,\qquad \bar u=00011011.
+\]
+
+For completeness, consider the symmetric words admitting the parity
+exchange. In least period $m_0=3,4,6,8$, put
+$s_3=s_6=\sqrt3,\ s_4=\sqrt2,\ s_8=2\cos(\pi/8)$.
+For these words, the output after clipping has no multiplier larger
+in modulus than $s_{m_0}$. The input has a nonzero coefficient at
+that modulus. For period eight, a primitive frequency must occur
+by minimality, and all primitive frequencies then occur by Galois
+conjugacy. For period six, absence of order three would force
+$g(n)+g(n+3)$ to be constant, contradicting parity balance for a
+nonconstant binary word. For periods three and four the claim follows
+directly. Least period two is excluded by balance.
+
+A nonzero input Fourier coefficient here has magnitude at least $8^{-4}$.
+Indeed, before division by $m_0$, the sum is an algebraic integer with
+at most four conjugates, each bounded by eight, and its norm is a
+nonzero integer. The ratio under consideration is thus at most $8^5$,
+which is smaller than $9R/10$ by \eqref{Rlower}.
+
+\Needspace{14\baselineskip}The remaining comparisons are finite. The following table lists the
+values of $Mg$ on the zero sites of $g$, in increasing order of index,
+and the largest possible alternating coefficient after clipping.
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{c|c|c|c}
+ M &g & (Mg(n):g(n)=0) & \max_t\beta(Mg\vee t)\\ \hline
+ \MaxU&u&(\frac34,\frac23,\frac23,\frac34)&1/48\\
+ \MaxU&\bar u&(\frac23,\frac8{13},\frac23,\frac45)&1/60\\
+ \MaxC&u&(\frac35,\frac59,\frac59,\frac35)&1/90\\
+ \MaxC&\bar u&(\frac59,\frac8{13},\frac59,\frac45)&89/2340\\
+ \MaxL&1100&(\frac23,\frac12)&1/24
+\end{array}
+\]
+Here is a direct way to check the table. For each zero $i$ form
+$L_a=\sum_{j=1}^a g(i-j)$ and $R_b=\sum_{j=1}^b g(i+j)$.
+The entries are the maxima of $(L_a+R_b)/(1+a+b)$ over
+$0\le a,b<m$, with $a=b$ for the centered case and $b=0$ for the
+one-sided case. Removing a complete period from either side justifies
+these bounds, with both sides shortened together in the centered case.
+For example, for $\MaxU\bar u(1)$ the two partial-sum lists coincide
+and are $(0,0,1,2,2,3,4,4)$. The maximum is $8/13$ at $a=b=6$.
+To obtain the last column it suffices to test the listed levels and
+one, since the signed alternating coefficient is affine between levels.
+For $\MaxU\bar u$ the maximum occurs at the raised level $2/3$.
+
+On each such interval of levels the norm of the clipped difference
+is convex. It suffices again to test the endpoints. For the winning
+word, the original vector maximizes the alternating magnitude, and at
+every higher distinct level the magnitude drops by at least $1/1000$.
+For example the first higher level for $\MaxC\bar u$ is $8/13$, giving
+$(4/5-8/13)/8$. The total contribution of all other frequencies to
+the norm is bounded by $8\sigma^k<10^{-6}2^k$. Thus the original
+vector gives the largest norm. For the other eight-periodic candidate,
+the denominator is identical because $\Delta^k\bar u=-\Delta^k u$.
+The last column and the same error bound give the factor $9/10$.
+In the one-sided case there is just one nonconstant word up to translation.
+\end{proof}
+
+\subsection{A strict estimate outside the optimal periodic intervals}
+
+We give the details of the norm comparison since a bound on the
+exponential rate alone would lose the exact constant. Fix $p<\infty$
+and an admissible $f$. By \eqref{local} with $E=\Z$, the set $B$ is
+finite. It is nonempty, since otherwise the input would be periodic
+on the whole line and have either zero or infinite difference norm.
+
+Split $\Z\setminus B$ into its at most $2|B|$ maximal intervals.
+Discard those of length less than $70000$. On each remaining interval
+$I$ take the word $g$ supplied by Proposition~\ref{loc}, of period $m$,
+and retain as starting indices those $n$ satisfying
+$[n-16,n+k+16]\subset I$. Partition these indices into consecutive
+cells of length $m$, discarding a remainder of fewer than $m$ indices
+at one end. On a ray start at the finite endpoint. Denote by $E$ the
+complement of all retained cells in $\Z$. We have
+\begin{equation}\label{size}
+ |E|\le |B|+2|B|(70000+k+40)\le8k|B|,\qquad
+ |\Delta^k f|\le 8\sigma^k \quad\text{off }E .
+\end{equation}
+The second assertion follows by the Fourier expansion of $g$.
+In particular \eqref{local} gives
+\begin{equation}\label{cost}
+ \sum_{n\in E}|\Delta^k f(n)|^p
+ \ge |B|\left(\frac{r^k}{2^{232}k}\right)^p .
+\end{equation}
+
+Let $J=[s,s+m-1]$ be a retained cell. Use the threshold $a$ from
+Lemma~\ref{threshold} and freeze it at $a(s)$, putting $h=Mg\vee a(s)$.
+For $n\in J$,
+\[
+ |\Delta^k Mf(n)-\Delta^k h(n)|
+ \le 2^k\Var_{[s,s+m-1+k]} a .
+\]
+Both differences have magnitude at most $2^k$.
+By the mean value inequality for $|x|^p$ and Lemma~\ref{clip},
+\begin{align}
+ \sum_{n\in J}|\Delta^k Mf(n)|^p
+ &\le R_J^p\sum_{n\in J}|\Delta^k f(n)|^p \notag\\
+ &\quad +p2^{kp}m\Var_{[s,s+m-1+k]}a ,\label{cell}
+\end{align}
+where $R_J=R$ on translates of $w$ and $R_J=9R/10$ otherwise.
+Every edge occurs in at most $1+\lceil k/m\rceil$ enlarged cells in
+$I$. The sum of their weighted variations is at most
+$5000(k+2m)\le 6000k$ on each $I$.
+Adding the crude bound $2^{kp}|E|$ on $E$, the total error is at most
+$2^{14}pk2^{kp}|B|$. By \eqref{margin}, \eqref{Rlower} and \eqref{cost},
+\begin{equation}\label{absorption}
+ 2^{14}pk2^{kp}|B|
+ \le \tfrac12 R^p\sum_{n\in E}|\Delta^k f(n)|^p .
+\end{equation}
+Indeed it suffices that
+$(r/\sigma)^k\ge 2^{258}k^2$, using $p\le2^p$.
+
+Let $U$ be the union of cells where $g$ is a translate of $w$.
+Summing \eqref{cell} and using \eqref{absorption} proves the following
+stability bound, since $(9/10)^p\le9/10$.
+\begin{equation}\label{stability}
+ \norm{\Delta^k Mf}_{\ell^p}^p
+ \le R^p\left(\norm{\Delta^k f}_{\ell^p}^p
+ -\tfrac1{10}\norm{\one_{\Z\setminus U}\Delta^k f}_{\ell^p}^p\right).
+\end{equation}
+Every $n\in U$ has a window $[n-16,n+k+16]$ agreeing with an optimal
+word. By \eqref{cost} there is strictly positive mass outside $U$.
+Thus no admissible input attains equality for finite $p$.
+
+\subsection{The endpoint and sharpness}
+
+For $p=\infty$, if $B$ is nonempty, \eqref{local} with $E=\Z$ gives
+a ratio at most $2^{232}k(2/r)^k<R$. If $B$ is empty, the whole line
+is periodic and Lemma~\ref{clip} applies with $t=0$.
+The optimal inputs are precisely the translates given in the theorem.
+
+For finite $p$, let $f_N$ consist of $N$ consecutive copies of $w$ and
+zeros elsewhere. On the interval supporting these copies we have
+$f_N\le w$ after a translation. The maximizing periodic averages
+are available at every site at least $16$ places from the ends.
+Hence $Mf_N=v$ there. The numerator to the power $p$ is at least
+$Nq\norm{\Delta^k v}_{p,q}^p-O_{k,p}(1)$, while the corresponding
+denominator is $Nq\norm{\Delta^k w}_{p,q}^p+O_{k,p}(1)$.
+This proves sharpness. The input coefficient bound in the proof of
+Lemma~\ref{clip} gives $R\le 8^4(2/\sigma)^k$, since the selected
+inputs have a nonzero coefficient at modulus $\sigma$. Together with
+\eqref{Rlower} this proves the uniform limits in Theorem~\ref{main}.
+
+
+\section{Monotonicity and the one-sided transition}\label{monoproof}
+
+Let $T=(I+S)/2$. Multiplying a sequence by $(-1)^n$ conjugates
+$\Delta$ to $-2T$. Let $x$ and $y$ denote the result of applying
+$T^k$ to the modulated input and output of a row of Theorem~\ref{main}.
+Then the quotient of consecutive sharp constants is
+\begin{equation}\label{product}
+ \frac{C_{k+1,p}(M)}{C_{k,p}(M)}
+ =\frac{\norm{Ty}_{p,q}/\norm y_{p,q}}
+        {\norm{Tx}_{p,q}/\norm x_{p,q}} .
+\end{equation}
+The two vectors may be normalized independently and their signs may
+be chosen freely. We continue to assume $k\ge32768$.
+
+\subsection{The two symmetric operators}
+
+Shift both words by one before modulation, so that the functions
+$j\mapsto w(1+j)$ and $j\mapsto v(1+j)$ are even.
+Use $u=11100100$ for the input in both comparisons, since complements
+give the same norm after differencing. Write
+\[
+ \rho=\cos(\pi/8),\qquad \alpha=\cos(\pi/4),\qquad
+ \tau=\cos(3\pi/8),\qquad \theta_j=\tfrac{\pi}{4}(j+k/2).
+\]
+The modulated input is $(1,-1,0,0,1,0,0,-1)$.
+By the Fourier expansion of $T^k$,
+\begin{equation}\label{xformula}
+ x_j=-\frac{\sqrt2}{4}\rho^k\cos\theta_j
+ +\frac12\alpha^k\cos(2\theta_j)
+ +\frac{\sqrt2}{4}\tau^k\cos(3\theta_j).
+\end{equation}
+The output has the form
+\[
+ y_j=\beta(v)+2b_1\rho^k\cos\theta_j
+       +2b_2\alpha^k\cos(2\theta_j)+2b_3\tau^k\cos(3\theta_j),
+\]
+with $|b_i|\le1$ and $b_1=-\sqrt2/24$ for $\MaxU$,
+$b_1=(8/13-4/5+4\sqrt2/9)/8$ for $\MaxC$.
+In particular $|b_1|>1/20$.
+These formulae also give a leading factor in the growth law. For
+$m_{k,p}=\norm{(\cos\theta_j)_{j=0}^7}_{p,8}$ we have, uniformly in $p$,
+\[
+ C_{k,p}(M)
+ =\frac{2\sqrt2\,\beta(v)}{m_{k,p}}\rho^{-k}
+   \bigl(1+O(\rho^k)\bigr).
+\]
+The factor $m_{k,p}$ depends on the parity of $k$.
+
+Normalize $x$ by its maximum absolute entry and $y$ by $\beta(v)$.
+The resulting $x$ differs from the similarly normalized $-\cos\theta_j$
+by less than $10^{-6}$ at every site, and $|y_j-1|<10^{-100}$.
+Indeed $\rho<0.93$, $\alpha/\rho<0.77$, and $\beta(v)\ge1/90$.
+Moreover the ordering of $y$ is exactly the ordering of
+$b_1\cos\theta_j$, with ties preserved. Distinct cosine values here
+differ by more than $1/4$, so the first harmonic dominates all differences
+between distinct levels.
+
+At $p=1$, positivity gives $\norm{Ty}_{1,8}=\norm y_{1,8}$.
+For odd $k$, $x$ has neighboring entries of opposite signs.
+For even $k$, at a zero of the leading cosine, the middle term in
+\eqref{xformula} is $-\alpha^k/2$ and both other terms vanish.
+One of its neighbors is positive. In both cases $\norm{Tx}_{1,8}$
+decreases strictly.
+
+For $1<p<\infty$ use the contraction factor
+\[
+ D_p(z)=\frac{\sum_j |(Tz)_j|^p}{\sum_j|z_j|^p}.
+\]
+For $1<p\le100$ there is an adjacent pair in $x$ of the same sign
+with absolute values in $[0.4,1]$ differing by at least $1/4$.
+This follows from the largest and next smaller positive levels of
+the normalized cosine. On that pair the midpoint convexity gap of
+$|t|^p$ is at least $p(p-1)(0.4)^{98}/128$, by integrating the lower
+bound on the second derivative. Consequently
+\[
+ 1-D_p(x)\ge p(p-1)(0.4)^{98}/1024 .
+\]
+For $y$ the second derivative on its range is at most $2p(p-1)$
+and the neighboring differences are below $2\cdot10^{-100}$, giving
+$1-D_p(y)\le10^{-190}p(p-1)$. Hence $D_p(x)<D_p(y)$.
+
+For $p\ge100$ and even $k$ the largest absolute entry in $Tx$ is
+less than $0.87$, as the two largest adjacent cosine levels in
+absolute value are $1$ and $1/\sqrt2$. Thus
+$D_p(x)\le8(0.87)^p<(0.99)^p\le D_p(y)$.
+For odd $k$, $x$ has two pairs of adjacent equal entries at its positive
+and negative extremes. All other entries of $Tx$ have magnitude less
+than $0.8$, since the smaller normalized cosine level is $\sqrt2-1$.
+The two extreme averages contribute at most half the denominator.
+Therefore
+\[
+ D_p(x)\le\tfrac12+6(0.8)^p.
+\]
+After rotation $y$ has entries $a,a,b,c,d,d,c,b$ with $a>b>c>d>0$.
+The numerator of $D_p(y)$ is at least
+$a^p+d^p+2(b^p+c^p+d^p)$. It follows that
+\[
+ D_p(y)\ge \tfrac12+\tfrac12(d/a)^p
+ \ge\tfrac12+\tfrac12(0.99)^p>D_p(x).
+\]
+At $p=\infty$ and odd $k$ both maximum norms are preserved, by the
+equal neighboring entries. At even $k$ the strict comparison follows
+from the bounds $0.87$ and $0.99$. This proves the symmetric part of
+Theorem~\ref{mono}.
+
+\subsection{The one-sided critical exponent}
+
+For $\MaxL$ the initial modulated vectors are $(1,-1,0,0)$ and
+$(1,-1,2/3,-1/2)$. On four sites $T$ kills the alternating component
+and multiplies the first frequency by $2^{-1/2}e^{\pi i/4}$.
+Consequently, for finite $p$,
+\[
+ D_p(x)=
+ \begin{cases}
+ 1/2,&k\ \text{even},\\
+ 2^{1-p},&k\ \text{odd}.
+ \end{cases}
+\]
+In fact for positive even order the four magnitudes coincide, in two
+pairs of opposite sign, while at odd order just two opposite entries
+are nonzero. Normalize $y$ to mean one. At even $k$ write $d=2^{-k/2}$.
+The entries of $y$ and $Ty$, as multisets, are
+\[
+ (1\pm6d,1\pm4d),\qquad (1\pm5d,1\pm d),
+\]
+respectively, as follows from the first Fourier coefficient
+$1/12+i/8$ before normalization.
+
+At odd $k$ the positive vector $y$ has entries within $10^{-100}$ of
+one. For $1<p\le2$ the same midpoint estimate gives
+$1-D_p(y)\le10^{-190}p(p-1)$, while
+$1-2^{1-p}\ge(p-1)/2$. For $2\le p<\infty$,
+$D_p(y)\ge(0.99)^p>2^{1-p}$. The maximum contraction factors at
+$p=\infty$ are at least $0.99$ for $y$ and exactly $1/2$ for $x$.
+At $p=1$ both norms are preserved.
+
+Now let $k$ be even. For $1<p<\infty$ the sign in \eqref{product}
+relative to one is the sign of
+\[
+ F(p)=2\sum_j(Ty)_j^p-\sum_j y_j^p
+     =p(p-1)\int_0^\infty s^{p-2}G(s)\,ds,
+\]
+where
+\[
+ G(s)=2\sum_j((Ty)_j-s)_+-\sum_j(y_j-s)_+ .
+\]
+For $s>1+4d$, $G(s)\le0$, strictly up to $1+6d$.
+For $1+d\le s\le1+4d$ it vanishes. Below $1+d$ it is positive,
+since as $s$ decreases the number of active terms counted with
+multiplicity on the positive side exceeds that on the negative side.
+Thus the integral divided by $(1+d)^{p-2}$ is strictly decreasing
+in $p$. Since $F(1)=4$ and the largest entry of $y$ exceeds that of
+$Ty$, the sign changes exactly once. At $p=\infty$ the input maximum
+is preserved and the output maximum decreases strictly.
+
+Finally, for each fixed $t>0$, letting $p=t/d$ gives
+\[
+ F(t/d)\longrightarrow
+ 4\bigl(\cosh(5t)+\cosh t-\cosh(5t)\cosh t\bigr).
+\]
+Dividing by $4\cosh(5t)\cosh t$ gives $\sech t+\sech(5t)-1$,
+which decreases strictly through zero. Evaluating on both sides of
+this zero proves $dp_k\to t_*$ and completes Theorem~\ref{mono}.
+
+\appendix
+\section{The integer polynomial and its multiplier bounds}\label{certificate}
+
+We verify the quantitative estimates used in Proposition~\ref{loc}.
+For the symmetric operators take $a=-1.460$, and for the one-sided
+operator take $a=-0.150$. In both cases $r^2=2-a-0.001$.
+
+\begin{lemma}\label{sizeP}
+The polynomials in Section~\ref{rec} satisfy
+\[
+ \sup_{[a,2]}|P|<1/250,\qquad \sup_{[-2,2]}|P|<2^{225}.
+\]
+\end{lemma}
+\begin{proof}
+For \eqref{poly} the global estimate follows by multiplying the factor
+bounds $4,3,2,3,2,5,15$ with their indicated multiplicities.
+For the shorter polynomial, $y(y-1)(y-2)$ has absolute value at most
+$2/(3\sqrt3)$ on $[0,2]$, by differentiation, and at most
+$0.15\cdot1.15\cdot2.15$ on $[-0.15,0]$. Taking the sixth power proves
+the first bound, and the global one follows directly.
+
+To check the small bound for \eqref{poly}, all roots are real.
+On each component between consecutive roots, $\log|P|$ is concave,
+since its second derivative is the negative sum of the root
+multiplicities divided by the squared distances to the roots.
+At the left endpoint $a$, $|P(a)|<1/300$ and $P'(a)/P(a)<0$.
+Between the eleven distinct roots in increasing order, take the following
+ten rational points, one per interval, reading across the rows.
+\[
+ \frac1{100000}
+ \begin{pmatrix}
+ -132025&-114078&-80586&-40773&30274\\
+ 71875&113875&154847&174089&192652
+ \end{pmatrix}.
+\]
+The roots are $- \sqrt2$, $2\cos(5\pi/7)$, $-1$,
+$(1-\sqrt5)/2$, $0$, $2\cos(3\pi/7)$, $1$, $\sqrt2$,
+$(1+\sqrt5)/2$, $2\cos(\pi/7)$ and $2$.
+At each indicated rational $b$, direct substitution gives
+\[
+ |P(b)|<1/300,\qquad
+ \left|\frac{P'(b)}{P(b)}\right|<1/10 .
+\]
+For a short integer check, if $F_j$ are the seven factors and $e_j$
+their exponents in \eqref{poly}, put $N=100000$, $m=Nb$ and
+$A_j=N^{\deg F_j}F_j(m/N)$. The two tests are
+\[
+ 300\prod_j |A_j|^{e_j}<N^{201},\qquad
+ \left|\sum_j e_j\frac{N^{\deg F_j} F'_j(m/N)}{A_j}\right|<1/10 .
+\]
+The accompanying \texttt{verify.cjs} checks these rational inequalities and the table of periodic maxima by integer arithmetic. The root spacings are less than one, so the tangent bound is at most
+$e^{1/10}/300<1/250$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{mult}
+For $k\ge32768$ there exist absolutely convergent Fourier series
+$L,H_k$ on $\T$ with
+\[
+ P(z+z^{-1})=L(z)+(z-1)^k H_k(z),\qquad
+ \norm L_A<1/2,\qquad \norm{H_k}_A\le2^{230}k r^{-k}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\eta$ be zero below $a$, one above $a+0.001$, and affine between.
+With $y=2\cos\theta$ and $z=e^{i\theta}$ put
+\[
+ L(z)=\eta(y)P(y),\qquad H_k(z)=(1-\eta(y))P(y)(z-1)^{-k}
+\]
+with $H_k=0$ near $z=1$. On the support of $H_k$, $|z-1|\ge r$.
+
+Set $A=1/250$. Markov's polynomial inequality on an interval of
+length at least two bounds the derivative by the degree squared times
+the supremum there. On $[a,2]$ the degree is at most $201$, so the
+angular derivative of $L$ has essential supremum at most
+$2(1000+201^2)A<10^5 A$.
+Between distinct roots the absolute value of $P$ first increases and
+then decreases, allowing an empty part on the first interval.
+Consequently its variation on $[a,2]$ is at most $22A$.
+Multiplication by $\eta$ adds at most $A$ and the angular parametrization
+traverses the interval twice. Thus $\int_0^{2\pi}|L'|\le46 A$, giving
+$\norm{L'}_{L^2(\T)}\le900 A$ for normalized measure.
+
+For any absolutely continuous $h$ with square-integrable derivative,
+Parseval and Cauchy--Schwarz give
+\[
+ \norm h_A\le\sqrt{2N+1}\norm h_{L^2(\T)}
+            +\sqrt{2/N}\norm{h'}_{L^2(\T)},\qquad N\ge1.
+\]
+Taking $N=1024$ yields $\norm L_A\le86 A<1/2$.
+For $H_k$ the global polynomial bound and Markov's inequality on
+$[-2,2]$ give
+\[
+ |H_k|\le2^{225}r^{-k},\qquad
+ |H'_k|\le(2(1000+201^2)+k)2^{225}r^{-k}
+\]
+almost everywhere. Taking $N=1$ gives $\norm{H_k}_A\le2^{230}kr^{-k}$.
+\end{proof}
+
+\Needspace{26\baselineskip}
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to select a substantial
+open problem from the recent literature and pursue a sharp result.
+Astra selected the high-order maximal-function problem, developed the
+proofs, carried out the numerical and algebraic checks, and drafted
+the manuscript. The eight-periodic uncentered example is due to
+Liao, Madrid, Palsson and Weigt \cite{LMPW}.
+
+\begin{thebibliography}{9}
+\bibitem{BSW}
+A. Borichev, M. Sodin and B. Weiss,
+Spectra of stationary processes on $\Z$, in \emph{50 Years with Hardy Spaces}, pp.~141--157, 2018.
+\href{https://doi.org/10.1007/978-3-319-59078-3_7}{doi:10.1007/978-3-319-59078-3\_7}.
+\arxiv{1701.03407}.
+
+\bibitem{LMP}
+S.-Y. Liao, J. Madrid and E. A. Palsson,
+Sharp derivative inequalities for maximal functions,
+\arxiv{2610.39178}, 2026.
+
+\bibitem{LMPW}
+S.-Y. Liao, J. Madrid, E. Palsson and J. Weigt,
+Sharp higher order regularity of discrete maximal functions,
+\arxiv{2607.10753v2}, 14 July 2026.
+
+\bibitem{TO}
+F. Temur and H. B. Özcan,
+The higher regularity of the discrete Hardy--Littlewood maximal function,
+\arxiv{2504.13019v2}, 2025.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,2 @@
+Exact integer checks passed for both polynomials and the order cutoff.
+Exact periodic averages and all clipping knots passed for 186 balanced word/operator pairs.
